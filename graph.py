@@ -23,6 +23,20 @@ class Graph:
                     q.append(i)
         return result
     
+    def dfs_utility(self,source,visited,result):
+        result.append(source)
+        visited[source] = True
+        for i in self.adj[source]:
+            if visited[i] == False:
+                self.dfs_utility(i,visited,result)
+            
+
+    def dfs_traversal(self,source):
+        visited = [False] * self.n
+        result=[]
+        self.dfs_utility(source,visited,result)
+        return result
+    
 g=Graph(4)
 g.edge(0,1)
 g.edge(0,2)
@@ -30,3 +44,4 @@ g.edge(2,1)
 g.edge(1,3)
 
 print(g.bfs_traversal(0))
+print(g.dfs_traversal(0))
