@@ -37,11 +37,24 @@ class Graph:
         self.dfs_utility(source,visited,result)
         return result
     
-g=Graph(4)
+    def is_cycle(self,source,visited,parent):
+        visited.add(source)
+        for neigh in self.adj[source]:
+            if neigh not in visited:
+                if self.is_cycle(neigh,visited,source):
+                    return True
+            elif neigh != parent:
+                return True
+        return False
+
+    
+g=Graph(5)
 g.edge(0,1)
 g.edge(0,2)
-g.edge(2,1)
 g.edge(1,3)
+g.edge(2,4)
+visited=set()
 
 print(g.bfs_traversal(0))
 print(g.dfs_traversal(0))
+print(g.is_cycle(0,visited,0))
